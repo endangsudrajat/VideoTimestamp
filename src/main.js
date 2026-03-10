@@ -38,10 +38,10 @@ function init() {
     inputTime.value = time;
     
     // Default location values based on example
-    inputAddress.value = "No 62 Jalan Ipik Gandamanah";
-    inputVillage.value = "Munjuljaya";
-    inputDistrict.value = "Kecamatan Purwakarta";
-    inputCity.value = "Kabupaten Purwakarta";
+    inputAddress.value = "Jl. Raya Terisi";
+    inputVillage.value = "Cibereng";
+    inputDistrict.value = "Kecamatan Terisi";
+    inputCity.value = "Kabupaten Indramayu";
     inputProvince.value = "Jawa Barat";
 
     // Set up listeners
