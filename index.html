@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Timestamp Overlay - Premium</title>
+    <meta name="description" content="Tambahkan timestamp dan lokasi pada video Anda dengan mudah dan cepat.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🎥</span>
+                <h1>Video<span>Timestamp</span></h1>
+            </div>
+            <div class="status-badge" id="processor-status">
+                <span class="status-dot"></span>
+                Ready
+            </div>
+        </header>
+
+        <main>
+            <section class="controls-panel">
+                <div class="panel-header">
+                    <h2>Konfigurasi Overlay</h2>
+                    <p>Sesuaikan informasi yang akan ditampilkan pada video.</p>
+                </div>
+
+                <div class="input-group">
+                    <label for="video-upload">Unggah Video</label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="video-upload" accept="video/*">
+                        <div class="file-upload-design">
+                            <span class="icon">📁</span>
+                            <span class="text">Pilih file video...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-inputs">
+                    <div class="input-field">
+                        <label for="input-date">Tanggal</label>
+                        <input type="date" id="input-date">
+                    </div>
+                    <div class="input-field">
+                        <label for="input-time">Jam</label>
+                        <input type="time" id="input-time" step="1">
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="input-address">Alamat (Jalan)</label>
+                    <input type="text" id="input-address" placeholder="Contoh: No 62 Jalan Ipik Gandamanah">
+                </div>
+
+                <div class="input-field">
+                    <label for="input-village">Desa / Kelurahan</label>
+                    <input type="text" id="input-village" placeholder="Contoh: Munjuljaya">
+                </div>
+
+                <div class="input-field">
+                    <label for="input-district">Kecamatan</label>
+                    <input type="text" id="input-district" placeholder="Contoh: Kecamatan Purwakarta">
+                </div>
+
+                <div class="input-field">
+                    <label for="input-city">Kabupaten / Kota</label>
+                    <input type="text" id="input-city" placeholder="Contoh: Kabupaten Purwakarta">
+                </div>
+
+                <div class="input-field">
+                    <label for="input-province">Provinsi</label>
+                    <input type="text" id="input-province" placeholder="Contoh: Jawa Barat">
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-download" class="btn-primary" disabled>
+                        <span class="icon">📥</span> Proses & Download
+                    </button>
+                    
+                    <div id="progress-container" class="progress-container" style="display: none;">
+                        <div class="progress-info">
+                            <span id="progress-text">Memproses: 0%</span>
+                            <span id="time-remaining">Estimasi: --:--</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                        </div>
+                        <button id="btn-cancel" class="btn-secondary">Batal</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview-panel">
+                <div class="preview-header">
+                    <h3>Live Preview</h3>
+                    <div class="preview-controls">
+                        <button id="btn-play-pause" class="btn-icon">▶️</button>
+                    </div>
+                </div>
+                
+                <div class="canvas-container">
+                    <div class="preview-placeholder">
+                        <div class="placeholder-content">
+                            <span class="huge-icon">🎬</span>
+                            <p>Belum ada video yang diunggah</p>
+                        </div>
+                    </div>
+                    <canvas id="preview-canvas"></canvas>
+                    <video id="source-video" hidden muted loop></video>
+                </div>
+
+                <div class="preview-info">
+                    <p>Overlay akan diposisikan di pojok kanan bawah seperti pada gambar referensi.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 VideoTimestamp Tool. All rights reserved.</p>
+        </footer>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
